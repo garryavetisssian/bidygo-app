@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-orange: #FF6A1F;
+  --color-orange-deep: #DC4F0E;
+  --color-orange-mid: #FF8540;
+  --color-orange-soft: #FFE9D9;
+  --color-peach: #FFEFE0;
+  --color-peach-deep: #FFD8B8;
+
+  --color-navy: #1A1F3D;
+  --color-navy-soft: #4A5074;
+  --color-navy-mute: #7A7F9E;
+  --color-navy-deepest: #0F132A;
+
+  --color-cream: #FAF6F0;
+  --color-cream-deep: #F1ECE3;
+
+  --color-mist: #ECE7DE;
+  --color-pos: #1FB07D;
+  --color-neg: #C45B5B;
+  --color-gold: #C99A4A;
+
+  /* Fonts */
+  --font-display: 'Bricolage Grotesque', 'Noto Sans Armenian', system-ui, sans-serif;
+  --font-body: 'Manrope', 'Noto Sans Armenian', system-ui, sans-serif;
+
+  /* Radii */
+  --radius-card: 22px;
+  --radius-card-lg: 28px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgb(40 28 18 / 0.04), 0 8px 24px rgb(40 28 18 / 0.06);
+  --shadow-card-hi: 0 2px 4px rgb(40 28 18 / 0.06), 0 18px 40px rgb(40 28 18 / 0.08);
+  --shadow-warm: 0 10px 30px rgb(255 106 31 / 0.22);
+  --shadow-elev: 0 14px 40px rgb(15 19 42 / 0.28);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..900&family=Manrope:wght@300..800&family=Noto+Sans+Armenian:wght@400..900&display=swap');
+
+* { -webkit-font-smoothing: antialiased; }
+
+html, body {
+  background: #E8DFD3;
+  color: var(--color-navy);
+  font-family: var(--font-body);
+  letter-spacing: -0.01em;
+}
+
+body {
+  background-image:
+    radial-gradient(1400px 800px at 10% -10%, #F3EADC 0%, transparent 60%),
+    radial-gradient(900px 700px at 100% 100%, #EADFCE 0%, transparent 55%);
+  min-height: 100vh;
+  padding: 16px 12px;
+}
+
+/* Tabular numerals for prices */
+.tnum { font-feature-settings: 'tnum' 1, 'lnum' 1; }
+
+/* Hide scrollbars for horizontal rails */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Phone frame (desktop / tablet) */
+.phone {
+  width: 430px;
+  height: 780px;
+  background: var(--color-navy-deepest);
+  border-radius: 56px;
+  padding: 12px;
+  position: relative;
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / 0.28),
+    0 6px 12px rgb(0 0 0 / 0.10),
+    inset 0 0 0 2px rgb(255 255 255 / 0.04);
+}
+
+.notch {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 32px;
+  background: var(--color-navy-deepest);
+  border-radius: 18px;
+  z-index: 60;
+}
+
+/* Spring easing reusable */
+.spring { transition-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* MOBILE: ≤640px — drop the phone frame, content fills the screen as a real mobile app */
+@media (max-width: 640px) {
+  body {
+    padding: 0;
+    background: var(--color-cream);
+    background-image: none;
+  }
+  .phone {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* dynamic viewport — accounts for mobile browser chrome */
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  .notch {
+    display: none;
+  }
+}
